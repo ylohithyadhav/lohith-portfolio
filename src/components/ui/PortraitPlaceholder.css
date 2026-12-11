@@ -1,84 +1,39 @@
 .portrait-frame {
   position: relative;
-  width: 100%;
-  max-width: 365px;
-  aspect-ratio: 978 / 1280;
+  width: 360px;
+  height: 360px;
+  max-width: 100%;
+  aspect-ratio: 1 / 1;
   margin-inline: auto;
-  border-radius: 190px 190px 28px 28px;
-  padding: 2.5px;
+  border-radius: 50%;
+  padding: 3px;
   background: linear-gradient(
     145deg,
-    rgba(168, 85, 247, 0.85) 0%,
-    rgba(99, 102, 241, 0.72) 48%,
-    rgba(59, 130, 246, 0.85) 100%
+    rgba(168, 85, 247, 0.8) 0%,
+    rgba(99, 102, 241, 0.72) 50%,
+    rgba(59, 130, 246, 0.8) 100%
   );
   box-shadow:
-    0 24px 56px -16px rgba(2, 6, 23, 0.88),
-    0 0 42px -10px rgba(139, 92, 246, 0.36),
-    0 0 28px -12px rgba(59, 130, 246, 0.3);
+    0 20px 48px -14px rgba(2, 6, 23, 0.85),
+    0 0 32px -10px rgba(99, 102, 241, 0.34);
   transition:
     transform var(--transition-base),
     box-shadow var(--transition-base);
 }
 
-.portrait-frame::before {
-  content: '';
-  position: absolute;
-  inset: -14px;
-  z-index: -1;
-  border-radius: 204px 204px 40px 40px;
-  background:
-    radial-gradient(circle at 25% 20%, rgba(168, 85, 247, 0.28), transparent 58%),
-    radial-gradient(circle at 78% 80%, rgba(59, 130, 246, 0.26), transparent 58%);
-  filter: blur(18px);
-  opacity: 0.78;
-  pointer-events: none;
-  transition: opacity var(--transition-base), transform var(--transition-base);
-}
-
-.portrait-frame:hover {
-  transform: translateY(-5px);
-  box-shadow:
-    0 30px 66px -16px rgba(2, 6, 23, 0.92),
-    0 0 54px -8px rgba(168, 85, 247, 0.48),
-    0 0 38px -10px rgba(59, 130, 246, 0.42);
-}
-
-.portrait-frame:hover::before {
-  opacity: 1;
-  transform: scale(1.02);
-}
-
-/* Studio dark navy-blue backdrop with subtle blue-purple ambient lighting */
 .portrait-inner {
   position: relative;
   width: 100%;
   height: 100%;
-  border-radius: 188px 188px 26px 26px;
+  border-radius: 50%;
   overflow: hidden;
   background:
-    radial-gradient(circle at 50% 34%, rgba(59, 130, 246, 0.34) 0%, rgba(99, 102, 241, 0.2) 32%, transparent 64%),
-    radial-gradient(ellipse 72% 58% at 20% 24%, rgba(168, 85, 247, 0.24) 0%, transparent 64%),
-    radial-gradient(ellipse 68% 58% at 84% 72%, rgba(37, 99, 235, 0.24) 0%, transparent 66%),
-    linear-gradient(180deg, #0b1736 0%, #070e24 56%, #040816 100%);
+    radial-gradient(circle at 50% 34%, rgba(59, 130, 246, 0.28) 0%, rgba(15, 23, 42, 0.88) 65%),
+    #060b1c;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: flex-end;
-}
-
-.portrait-inner::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  background: radial-gradient(
-    ellipse 62% 48% at 50% 42%,
-    rgba(129, 140, 248, 0.16) 0%,
-    rgba(56, 189, 248, 0.08) 45%,
-    transparent 76%
-  );
-  pointer-events: none;
+  justify-content: center;
 }
 
 .portrait-inner::after {
@@ -86,14 +41,8 @@
   position: absolute;
   inset: 0;
   z-index: 2;
-  border-radius: inherit;
-  background: linear-gradient(
-    to top,
-    rgba(4, 8, 22, 0.46) 0%,
-    rgba(4, 8, 22, 0.12) 16%,
-    transparent 34%
-  );
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09);
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
   pointer-events: none;
 }
 
@@ -102,16 +51,24 @@
   z-index: 1;
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  object-position: center bottom;
-  transform-origin: 50% 28%;
-  transform: scale(1.14);
-  filter: drop-shadow(0 14px 28px rgba(2, 6, 23, 0.6));
-  transition: transform 420ms var(--ease-out);
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 18%;
+  display: block;
+  transition: transform 380ms var(--ease-out);
 }
 
-.portrait-frame:hover .portrait-image {
-  transform: scale(1.17);
+@media (hover: hover) {
+  .portrait-frame:hover {
+    transform: translateY(-4px);
+    box-shadow:
+      0 26px 56px -14px rgba(2, 6, 23, 0.9),
+      0 0 40px -8px rgba(139, 92, 246, 0.44);
+  }
+
+  .portrait-frame:hover .portrait-image {
+    transform: scale(1.03);
+  }
 }
 
 .portrait-placeholder-content {
@@ -123,22 +80,21 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 1.15rem;
-  padding: 2rem 1.5rem 1rem;
+  gap: 0.9rem;
+  padding: 1.5rem;
   text-align: center;
 }
 
 .portrait-avatar-ring {
   position: relative;
-  width: 144px;
-  height: 144px;
+  width: 132px;
+  height: 132px;
   border-radius: 50%;
   padding: 3px;
   background: var(--accent-gradient);
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 0 36px -6px rgba(99, 102, 241, 0.5);
 }
 
 .portrait-avatar-core {
@@ -155,18 +111,18 @@
 .portrait-meta {
   display: flex;
   flex-direction: column;
-  gap: 0.3rem;
+  gap: 0.25rem;
 }
 
 .portrait-name {
   font-family: var(--font-display);
-  font-size: 1.2rem;
+  font-size: 1.1rem;
   font-weight: 700;
   color: var(--text-primary);
 }
 
 .portrait-role {
-  font-size: 0.92rem;
+  font-size: 0.86rem;
   color: #c4b5fd;
   font-weight: 500;
 }
@@ -174,8 +130,7 @@
 .portrait-badge-bar {
   position: relative;
   z-index: 1;
-  width: 100%;
-  padding: 0 1.25rem 1.2rem;
+  padding-bottom: 1rem;
   display: flex;
   justify-content: center;
 }
@@ -184,13 +139,12 @@
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  padding: 0.42rem 0.9rem;
+  padding: 0.36rem 0.8rem;
   border-radius: var(--radius-full);
   background: rgba(5, 8, 20, 0.85);
   border: 1px solid rgba(148, 163, 184, 0.24);
-  backdrop-filter: blur(10px);
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   color: var(--text-muted);
   white-space: nowrap;
 }
@@ -204,52 +158,45 @@
 
 @media (prefers-reduced-motion: reduce) {
   .portrait-frame,
-  .portrait-frame::before,
   .portrait-image {
     transition: none;
   }
 
-  .portrait-frame:hover {
+  .portrait-frame:hover,
+  .portrait-frame:hover .portrait-image {
     transform: none;
   }
+}
 
-  .portrait-frame:hover .portrait-image {
-    transform: scale(1.14);
+@media (max-width: 1140px) {
+  .portrait-frame {
+    width: 320px;
+    height: 320px;
   }
 }
 
 @media (max-width: 960px) {
   .portrait-frame {
-    max-width: 315px;
-    border-radius: 165px 165px 24px 24px;
-  }
-
-  .portrait-frame::before {
-    border-radius: 178px 178px 34px 34px;
-  }
-
-  .portrait-inner {
-    border-radius: 163px 163px 22px 22px;
+    width: 280px;
+    height: 280px;
   }
 
   .portrait-avatar-ring {
-    width: 122px;
-    height: 122px;
+    width: 112px;
+    height: 112px;
   }
 }
 
 @media (max-width: 480px) {
   .portrait-frame {
-    max-width: 290px;
-    border-radius: 150px 150px 22px 22px;
+    width: 240px;
+    height: 240px;
   }
+}
 
-  .portrait-frame::before {
-    inset: -10px;
-    border-radius: 160px 160px 30px 30px;
-  }
-
-  .portrait-inner {
-    border-radius: 148px 148px 20px 20px;
+@media (max-width: 375px) {
+  .portrait-frame {
+    width: 224px;
+    height: 224px;
   }
 }
